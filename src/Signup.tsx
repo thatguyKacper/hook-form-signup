@@ -1,5 +1,6 @@
 import './Signup.css'
-import { useForm, SubmitHandler } from 'react-hook-form'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
+import { TextField } from '@mui/material'
 
 interface FormData {
   firstName: string
@@ -10,8 +11,8 @@ interface FormData {
 
 export default function Signup() {
   const {
-    register,
     handleSubmit,
+    control,
     formState: { errors, isDirty, isSubmitting },
   } = useForm<FormData>()
 
@@ -33,9 +34,18 @@ export default function Signup() {
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="form-container">
         <div>
-          <input
-            {...register('firstName', { required: true })}
-            placeholder="First name"
+          <Controller
+            name="firstName"
+            control={control}
+            rules={{ required: true }}
+            render={({ field }) => (
+              <TextField
+                style={{ marginBottom: 10 }}
+                label="First name"
+                variant="outlined"
+                {...field}
+              />
+            )}
           />
 
           {errors.firstName?.type === 'required' && (
@@ -44,17 +54,37 @@ export default function Signup() {
         </div>
 
         <div>
-          <input {...register('lastName')} placeholder="Last name" />
+          <Controller
+            name="lastName"
+            control={control}
+            rules={{ required: false }}
+            render={({ field }) => (
+              <TextField
+                style={{ marginBottom: 10 }}
+                label="Last name"
+                variant="outlined"
+                {...field}
+              />
+            )}
+          />
         </div>
 
         <div>
-          <input
-            {...register('email', {
+          <Controller
+            name="email"
+            control={control}
+            rules={{
               required: true,
-
               pattern: /^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/,
-            })}
-            placeholder="Email"
+            }}
+            render={({ field }) => (
+              <TextField
+                style={{ marginBottom: 10 }}
+                label="Email"
+                variant="outlined"
+                {...field}
+              />
+            )}
           />
 
           {errors.email?.type === 'required' && (
@@ -67,13 +97,18 @@ export default function Signup() {
         </div>
 
         <div>
-          <input
-            {...register('password', {
-              required: true,
-
-              minLength: 10,
-            })}
-            placeholder="Password"
+          <Controller
+            name="password"
+            control={control}
+            rules={{ required: true, minLength: 10 }}
+            render={({ field }) => (
+              <TextField
+                style={{ marginBottom: 10 }}
+                label="Password"
+                variant="outlined"
+                {...field}
+              />
+            )}
           />
 
           {errors.password?.type === 'required' && (
