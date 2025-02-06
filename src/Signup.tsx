@@ -1,6 +1,8 @@
 import './Signup.css'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { TextField } from '@mui/material'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
 
 interface FormData {
   firstName: string
@@ -9,12 +11,24 @@ interface FormData {
   email: string
 }
 
+const schema = z.object({
+  firstName: z.string().min(1, { message: 'First Name is required' }),
+  email: z
+    .string()
+    .min(1, { message: 'Email is required' })
+    .email('Email is invalid'),
+  password: z.string().min(10, 'Password should have at least 10 characters'),
+})
+
 export default function Signup() {
   const {
     handleSubmit,
     control,
     formState: { errors, isDirty, isSubmitting },
-  } = useForm<FormData>()
+  } = useForm<FormData>({
+    criteriaMode: 'all',
+    resolver: zodResolver(schema),
+  })
 
   const onSubmit: SubmitHandler<FormData> = async (data) => {
     await fakeApiCall(1000)
@@ -47,10 +61,9 @@ export default function Signup() {
               />
             )}
           />
-
-          {errors.firstName?.type === 'required' && (
-            <p className="error">First Name is required</p>
-          )}
+          {Object.values(errors?.firstName?.types || {})?.map((error) => (
+            <p className="error">{error}</p>
+          ))}
         </div>
 
         <div>
@@ -87,13 +100,9 @@ export default function Signup() {
             )}
           />
 
-          {errors.email?.type === 'required' && (
-            <p className="error">Email is required</p>
-          )}
-
-          {errors.email?.type === 'pattern' && (
-            <p className="error">Email is invalid</p>
-          )}
+          {Object.values(errors?.email?.types || {})?.map((error) => (
+            <p className="error">{error}</p>
+          ))}
         </div>
 
         <div>
@@ -111,13 +120,9 @@ export default function Signup() {
             )}
           />
 
-          {errors.password?.type === 'required' && (
-            <p className="error">Password is required</p>
-          )}
-
-          {errors.password?.type === 'minLength' && (
-            <p className="error">Password should have atleast 10 characters</p>
-          )}
+          {Object.values(errors?.password?.types || {})?.map((error) => (
+            <p className="error">{error}</p>
+          ))}
         </div>
       </div>
       <button type="submit" disabled={!isDirty || isSubmitting}>
