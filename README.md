@@ -1,50 +1,25 @@
-# React + TypeScript + Vite
+## React Hook Form: User Signup Form
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Description
 
-Currently, two official plugins are available:
+This module implements a standard user registration form using a third-party UI components library (**Material UI**) for enhanced aesthetics and user experience. The form includes the following four key fields: First Name, Last Name, Email, and Password.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Validation and Constraints
 
-## Expanding the ESLint configuration
+Input validation is enforced using the following rules, with specific error messages displayed immediately below the corresponding field:
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- **Required Fields:** First Name, Email, and Password must be provided.
 
-- Configure the top-level `parserOptions` property like this:
+- **Email:** Must conform to a valid email address pattern.
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+- **Password:** Must meet a minimum length requirement of ten (10) characters.
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+### Submission Handling
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+The form handles submission state for a robust user experience:
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+- **Target**: Form data is sent to a dummy endpoint, `/signup`.
+
+- **Disabled State:** The submit button is disabled when the form is either in the submission process or when no input fields have been modified.
+
+**Feedback:** During the submission phase, the button text dynamically changes from "Signup" to "Submitting..."
